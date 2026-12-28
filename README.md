@@ -1,2 +1,20 @@
-# kit-restaurant
-Concept website for Sunny Bun, a fictional café. Built by Sanra Labs with Next.js and Tailwind CSS.
+# Sunny Bun – café website (concept)
+
+A concept website for a fictional neighbourhood café, built by [Sanra Labs](https://sanralabs.com). The café, menu, prices and contact details are made up.
+
+- Live combo status in Indian time
+- Next.js static export, React, TypeScript and Tailwind CSS
+- Mobile first, accessible, self-hosted fonts
+
+## Run it
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm test
+npm run build   # static site in out/
+```
+
+All copy and data are in `src/content/site.ts`. Project rules are in `AGENTS.md`; the build queue is in `docs/tasks/`.
+
+The code is public to view. No licence is granted for reuse. Fonts are under the SIL Open Font License (see `src/app/fonts/`).
