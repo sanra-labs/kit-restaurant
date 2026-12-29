@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint",
-    "test": "node --test src/lib/combo.test.ts"
+    "test": "node --test src/lib/combo.test.ts src/lib/reserve.test.ts"
   },
   "dependencies": {
     "next": "16.4.6",

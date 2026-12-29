@@ -14,13 +14,13 @@ Concept café website by Sanra Labs, built as a portfolio piece. Every name, pri
 - Use design tokens only: `sun`, `sun-soft`, `ink`, `ink-soft`, `muted`, `line`, `tomato`, `paper`, `bun`, `glaze`, `font-display`. No hex values in components
 - Never put `tomato` text on `sun` (contrast 3.8:1). `muted` text is for white and `sun-soft` only
 - Look: big type, flat colour blocks, the menu is the star. No glass effects, gradients, floating shapes or grids of icon cards. No small uppercase label above every heading
-- Reuse `Button` / `buttonClass`, `SectionHeading`, `DietMark`, `LogoMark` and `DemoNote`
+- Reuse `Button` / `buttonClass`, `SectionHeading`, `Photo`, `SunFrame`, `DietMark`, `LogoMark` and `DemoNote`
 - Layout: `mx-auto max-w-6xl px-4 sm:px-6`, section padding `py-16 md:py-24`
 - Server components by default; add `"use client"` only for interactivity, and keep client components small
 - Dates and times are in Indian time. Use `src/lib/combo.ts`; read the current time only in client components, after the page loads
 - Accessibility: one `h1` (Hero), sections use `aria-labelledby`, touch targets at least 44 px, visible focus, respect `prefers-reduced-motion`
 - On phones a fixed bar covers the bottom 64 px: check nothing important hides behind it
-- Images: `next/image`, WebP, explicit sizes; AI-generated or licensed only
+- Images: use `Photo` with data from `photos` in `site.ts`. Each photo needs four files in `public/images`: `name-480`, `-640`, `-960` and `-1600.webp` (see `src/lib/image-loader.ts`). AI-generated or licensed only
 - Format with `npx prettier@3 --print-width 100 --write "src/**/*.{ts,tsx}"`
 
 ## Honesty rules
@@ -34,12 +34,5 @@ Concept café website by Sanra Labs, built as a portfolio piece. Every name, pri
 - Check 360, 768 and 1280 px widths and keyboard use
 - Never push to `main`
 
-## Section status
-| Section | id | Status |
-|---|---|---|
-| ConceptBar, Header, Hero, Combo, Footer, MobileBar | – | done |
-| Menu | `#menu` | task 01 |
-| Reserve | `#reserve` | task 02 |
-| Space | `#space` | task 03 |
-| Faq | `#faq` | task 04 |
-| Visit | `#visit` | task 05 |
+## Page order
+ConceptBar, Header, Hero, Combo, Menu (`#menu`), Day, Space (`#space`), Reserve (`#reserve`), Faq (`#faq`), Visit (`#visit`), Footer, MobileBar.

@@ -7,7 +7,8 @@ export const site = {
   tagline: "Coffee, buns and a sunny seat.",
   description:
     "Sunny Bun is a neighbourhood café with good coffee, fresh buns and small plates. See the menu and reserve a table.",
-  concept: "Concept project – Sunny Bun is a fictional café. Built by",
+  concept:
+    "Concept project – Sunny Bun is a fictional café and its photos are AI-generated. Built by",
   hero: {
     text: "Good coffee, buns baked every morning and a table in the light. Open every day, 8 am to 9 pm.",
   },
@@ -35,12 +36,65 @@ export const combo = {
 
 export type Diet = "veg" | "egg";
 export type MenuItem = { name: string; note?: string; price: number; diet: Diet };
-export type MenuGroup = { title: string; inCombo: boolean; items: MenuItem[] };
+export type MenuGroup = {
+  title: string;
+  kind: "drinks" | "food";
+  inCombo: boolean;
+  items: MenuItem[];
+};
+
+export type Photo = { src: string; alt: string; width: number; height: number };
+
+/** AI-generated photos. Each exists in public/images as name-480, -640, -960 and -1600. */
+export const photos = {
+  heroBun: {
+    src: "/images/hero-bun.webp",
+    alt: "A glazed bun with candied orange, torn open on a plate in bright sun.",
+    width: 1790,
+    height: 1848,
+  },
+  combo: {
+    src: "/images/combo.webp",
+    alt: "A cappuccino in a yellow cup next to a glazed bun on a sunlit wooden table.",
+    width: 1260,
+    height: 1010,
+  },
+  coldBrew: {
+    src: "/images/cold-brew.webp",
+    alt: "Cold brew being poured over ice in a tall glass.",
+    width: 1330,
+    height: 1995,
+  },
+  bakes: {
+    src: "/images/bakes.webp",
+    alt: "Glass case with glazed buns, croissants and cookies on the café counter.",
+    width: 980,
+    height: 1225,
+  },
+  window: {
+    src: "/images/window.webp",
+    alt: "Corner table by a large window, with purple chairs and long afternoon shadows.",
+    width: 2300,
+    height: 1664,
+  },
+  counter: {
+    src: "/images/counter.webp",
+    alt: "The café counter with an espresso machine, yellow cups and a case of fresh bakes.",
+    width: 2300,
+    height: 1604,
+  },
+} satisfies Record<string, Photo>;
+
+export const menuIntro = {
+  title: "The menu",
+  text: "Short on purpose. Everything is vegetarian or made with egg, and the buns are baked here every morning.",
+} as const;
 
 /** Prices in rupees. */
 export const menu: MenuGroup[] = [
   {
     title: "Coffee",
+    kind: "drinks",
     inCombo: true,
     items: [
       { name: "Espresso", price: 160, diet: "veg" },
@@ -53,6 +107,7 @@ export const menu: MenuGroup[] = [
   },
   {
     title: "Not coffee",
+    kind: "drinks",
     inCombo: false,
     items: [
       { name: "Masala chai", price: 90, diet: "veg" },
@@ -63,6 +118,7 @@ export const menu: MenuGroup[] = [
   },
   {
     title: "Bakes",
+    kind: "food",
     inCombo: true,
     items: [
       { name: "The Sunny Bun", note: "Orange and cardamom", price: 130, diet: "veg" },
@@ -75,6 +131,7 @@ export const menu: MenuGroup[] = [
   },
   {
     title: "Small plates",
+    kind: "food",
     inCombo: false,
     items: [
       { name: "Mushroom toast", price: 280, diet: "veg" },
@@ -96,38 +153,44 @@ export const reserve = {
   seating: ["No preference", "Window", "Long table", "Outside"],
 } as const;
 
+/** Hours are on a 24-hour clock, Indian time. */
+export const day = {
+  title: "A day at Sunny Bun",
+  parts: [
+    {
+      key: "morning",
+      time: "8 am",
+      from: 8,
+      to: 15,
+      title: "First buns out",
+      text: "Warm buns, filter coffee and the quiet end of the long table.",
+    },
+    {
+      key: "afternoon",
+      time: "4 pm",
+      from: 15,
+      to: 18,
+      title: "The sunny hour",
+      text: "Light across every table. On weekdays, any coffee and any bake for ₹249.",
+    },
+    {
+      key: "evening",
+      time: "7 pm",
+      from: 18,
+      to: 21,
+      title: "Soup and toast",
+      text: "Mushroom toast, tomato soup and one last hot chocolate before nine.",
+    },
+  ],
+} as const;
+
 export const space = {
-  title: "Light all afternoon",
-  disclosure: "Photos are AI-generated.",
-  photos: [
-    {
-      src: "/images/space-window.webp",
-      alt: "Corner table by a large window with a yellow cup and a glazed bun in the sun.",
-      caption: "The window table",
-      width: 1500,
-      height: 1000,
-    },
-    {
-      src: "/images/space-counter.webp",
-      alt: "Café counter with a glass case of buns, croissants and cookies.",
-      caption: "The counter",
-      width: 1500,
-      height: 1000,
-    },
-    {
-      src: "/images/space-long-table.webp",
-      alt: "Long shared wooden table with dark purple chairs and stripes of sunlight.",
-      caption: "The long table",
-      width: 1500,
-      height: 1000,
-    },
-    {
-      src: "/images/space-outside.webp",
-      alt: "Two small tables outside under a yellow awning.",
-      caption: "Outside",
-      width: 1500,
-      height: 1000,
-    },
+  title: "Pick your light",
+  text: "Big windows, one yellow wall and chairs you can stay in for a while.",
+  seats: [
+    { name: "Window", text: "First to get the sun, first to be taken." },
+    { name: "Long table", text: "Plug points, Wi-Fi and room to spread out." },
+    { name: "Outside", text: "Fresh air, and dogs are welcome." },
   ],
 } as const;
 
