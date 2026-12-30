@@ -17,6 +17,8 @@ npm test
 npm run build   # static site in out/
 ```
 
+Every merge to `main` runs the checks, then publishes to https://sunnybun.sanralabs.com with GitHub Pages.
+
 All copy and data are in `src/content/site.ts`. Project rules are in `AGENTS.md`. Photos are AI-generated.
 
 The code is public to view. No licence is granted for reuse. Fonts are under the SIL Open Font License (see `src/app/fonts/`).
